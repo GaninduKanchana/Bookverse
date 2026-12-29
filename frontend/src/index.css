@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Set global document defaults to align with your theme */
+body {
+  @apply bg-[#1c1b1c] text-white antialiased overflow-x-hidden w-full min-h-screen;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* --- ANIMATION FLOW ENGINES --- */
+@keyframes holoMove {
+  0% { transform: translateX(-120%) rotate(20deg); }
+  100% { transform: translateX(120%) rotate(20deg); }
+}
+
+.holo-strip {
+  position: absolute;
+  width: 60%;
+  height: 120%;
+  background: linear-gradient(
+    120deg,
+    transparent 0%,
+    rgba(255,255,255,0.15) 25%,
+    rgba(255,255,255,0.4) 50%,
+    rgba(255,255,255,0.15) 75%,
+    transparent 100%
+  );
+  animation: holoMove 3.5s infinite linear;
+  mix-blend-mode: overlay;
+}
+
+@keyframes chipGlow {
+  0%, 100% {
+    box-shadow: 0 0 6px rgba(255,215,0,0.4);
+  }
+  50% {
+    box-shadow: 0 0 18px rgba(255,215,0,0.9);
+  }
+}
+
+.chip-glow {
+  animation: chipGlow 2.5s infinite ease-in-out;
+}
+
+@keyframes chipShine {
+  0% {
+    transform: translateX(-120%) rotate(25deg);
+  }
+  50% {
+    transform: translateX(0%) rotate(25deg);
+  }
+  100% {
+    transform: translateX(120%) rotate(25deg);
+  }
+}
+
+.chip-shine {
+  background: linear-gradient(
+    120deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.6) 45%,
+    rgba(255, 255, 255, 0.1) 60%,
+    transparent 100%
+  );
+  animation: chipShine 2.8s infinite ease-in-out;
+  opacity: 0.6;
+}
+

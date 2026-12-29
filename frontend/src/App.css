@@ -1,0 +1,26 @@
+/* 💳 3D CARD FIX */
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* 🔁 FLIP SUPPORT */
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* 💳 IMPORTANT: enable 3D rendering */
+.card-3d {
+  transform-style: preserve-3d;
+}
+
+/* 🧠 FIX blurry text on gradient cards */
+.card-text-fix {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ✨ optional: smoother animation */
+.card-transition {
+  transition: transform 0.7s ease;
+}
